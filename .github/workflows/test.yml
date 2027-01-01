@@ -1,0 +1,25 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Install Blood 0.0.30
+        run: |
+          archive=blood-0.0.30-linux-x86_64.tar.gz
+          curl --fail --location --retry 3 "https://github.com/anomalyco/blood/releases/download/v0.0.30/$archive" -o "$RUNNER_TEMP/$archive"
+          cd "$RUNNER_TEMP"
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $archive" | sha256sum --check
+          mkdir toolchain
+          tar -xzf "$archive" -C toolchain
+          echo "$RUNNER_TEMP/toolchain" >> "$GITHUB_PATH"
+      - run: npm run demo

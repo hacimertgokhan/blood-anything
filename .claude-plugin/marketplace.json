@@ -1,0 +1,7 @@
+{
+  "name": "blood-anything",
+  "owner": {"name": "hacimertgokhan"},
+  "plugins": [
+    {"name": "blood-anything", "source": "./", "description": "Incremental project migration to Blood."}
+  ]
+}

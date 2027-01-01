@@ -1,0 +1,4 @@
+node_modules/
+.blood-anything/
+.DS_Store
+*.tgz

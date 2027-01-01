@@ -1,0 +1,8 @@
+Package {
+    name: "total"
+    version: "0.1.0"
+    entry: "total.main"
+    deps: [
+        Dep { name: "fees" }
+    ]
+}

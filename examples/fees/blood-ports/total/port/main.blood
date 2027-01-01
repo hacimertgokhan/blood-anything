@@ -1,0 +1,22 @@
+namespace total
+
+pub fn total_due(cents: u64) -> u64 {
+    cents + fees.fee(cents)
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() == 0 { return 2 }
+    if args[0].len() == 0 { return 2 }
+    for digit in std.bytes.of_str(args[0]) {
+        if !std.text.is_ascii_digit(digit) { return 2 }
+    }
+    let cents = std.num.parse_u64(args[0]) ?? 1000001
+    if cents > 1000000 { return 2 }
+    std.sys.Stdio.write_out("${total_due(cents)}\n")?
+    0
+}
+
+test "add the capped fee" {
+    assert total_due(10020) == 10520
+}

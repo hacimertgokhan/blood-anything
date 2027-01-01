@@ -1,0 +1,6 @@
+{
+  "name": "blood-anything",
+  "description": "Migrate project layers to Blood with recorded behavior checks.",
+  "version": "0.1.0",
+  "skills": "./skills/"
+}
