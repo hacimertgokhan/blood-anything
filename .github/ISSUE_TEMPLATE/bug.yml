@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem or an incorrect migration result.
+title: "[Bug] "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data and remove secrets. Report vulnerabilities through the Security tab.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Include the command, case and smallest relevant source snippet.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include exit status and sanitized output for each implementation.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and tool versions
+      placeholder: Ubuntu 24.04, Node 22, Blood 0.0.30, CLI 0.1.0
+    validations:
+      required: true

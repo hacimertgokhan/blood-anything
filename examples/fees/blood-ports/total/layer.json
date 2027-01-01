@@ -1,16 +1,63 @@
 {
-  "original": ["node", "total.js"],
-  "dependsOn": ["fees"],
+  "original": [
+    "node",
+    "total.js"
+  ],
+  "dependsOn": [
+    "fees"
+  ],
   "cases": [
-    {"args":["0"]},
-    {"args":["19"]},
-    {"args":["20"]},
-    {"args":["9999"]},
-    {"args":["10020"]},
-    {"args":["1000001"]},
-    {"args":["+4"]},
-    {"args":[""]},
-    {"args":["invalid"]},
-    {"args":[]}
+    {
+      "args": [
+        "0"
+      ]
+    },
+    {
+      "args": [
+        "19"
+      ]
+    },
+    {
+      "args": [
+        "20"
+      ]
+    },
+    {
+      "args": [
+        "9999"
+      ]
+    },
+    {
+      "args": [
+        "10020"
+      ]
+    },
+    {
+      "args": [
+        "1000001"
+      ]
+    },
+    {
+      "args": [
+        "+4"
+      ]
+    },
+    {
+      "args": [
+        ""
+      ]
+    },
+    {
+      "args": [
+        "invalid"
+      ]
+    },
+    {
+      "args": []
+    }
+  ],
+  "sourceFiles": [
+    "fee.js",
+    "total.js"
   ]
 }

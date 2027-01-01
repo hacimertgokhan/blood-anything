@@ -23,3 +23,4 @@ jobs:
           tar -xzf "$archive" -C toolchain
           echo "$RUNNER_TEMP/toolchain" >> "$GITHUB_PATH"
       - run: npm run demo
+      - run: sh examples/check.sh

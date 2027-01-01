@@ -1,0 +1,24 @@
+namespace shipping
+
+pub fn quote(grams: u64) -> u64 requires grams >= 1 && grams <= 30000 {
+    450 + 125 * ((grams - 1) / 500)
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() == 0 { return 2 }
+    for digit in std.bytes.of_str(args[0]) {
+        if !std.text.is_ascii_digit(digit) { return 2 }
+    }
+    let grams = std.num.parse_u64(args[0]) ?? 0
+    if grams == 0 || grams > 30000 { return 2 }
+    std.sys.Stdio.write_out("{\"grams\":$grams,\"cents\":${quote(grams)}}\n")?
+    0
+}
+
+test "charge per additional half kilogram" {
+    assert quote(1) == 450
+    assert quote(500) == 450
+    assert quote(501) == 575
+    assert quote(30000) == 7825
+}

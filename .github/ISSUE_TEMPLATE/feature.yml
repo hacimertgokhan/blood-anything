@@ -1,0 +1,19 @@
+name: Feature or adapter request
+description: Propose a workflow improvement or support for a new runtime.
+title: "[Feature] "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to migrate?
+      description: Describe the boundary, source language and current limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How would we verify it?
+      description: Give an example input, proposed command and expected behavior.
+    validations:
+      required: true

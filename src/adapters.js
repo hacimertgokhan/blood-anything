@@ -54,6 +54,7 @@ export function wrap(name, language, source, fn, inputs) {
     JSON.stringify(
       {
         original,
+        sourceFiles: js ? [file, source] : [file],
         dependsOn: [],
         cases: rows.map((row) => ({ args: [JSON.stringify(row)] })),
       },

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and migration advice
+    url: https://github.com/hacimertgokhan/blood-anything/discussions
+    about: Discuss your project or share an example with the community.
+  - name: Private security report
+    url: https://github.com/hacimertgokhan/blood-anything/security/advisories/new
+    about: Send sensitive findings to the maintainer.

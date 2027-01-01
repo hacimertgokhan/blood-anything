@@ -19,7 +19,7 @@ Run `blood-anything doctor` and check the source runtime. Review commands and po
 - For an exported JS function or importable Python function use `blood-anything wrap NAME js|py SOURCE FUNCTION inputs.json`. Each row is an array of positional arguments. The Blood executable receives one compact JSON array argument and prints a compact JSON result followed by a newline.
 - For a library, HTTP handler or GUI, create a small driver exposing the chosen behavior over argv or stdin. Verify effects separately when output cannot capture them.
 
-Edit `blood-ports/NAME/layer.json`. Add verified prerequisite layer names to `dependsOn`. Include normal, empty, invalid, boundary and regression inputs. Run `blood-anything record NAME`. Inspect unexpected errors before accepting a baseline. Keep .blood-anything/ out of version control.
+Edit `blood-ports/NAME/layer.json`. List the original implementation files in `sourceFiles` using project-relative paths. Recording runs every input twice and refuses inconsistent results. Add verified prerequisite layer names to `dependsOn`. Include normal, empty, invalid, boundary and regression inputs. Run `blood-anything record NAME`. Inspect unexpected errors before accepting a baseline. Keep .blood-anything/ out of version control.
 
 ## Implement and prove the port
 
@@ -27,4 +27,4 @@ Write the actual algorithm in `blood-ports/NAME/port`. Replace the intentionally
 
 Run `blood-anything diff NAME`, correct the first divergence and repeat. Keep the original recording fixed unless the contract deliberately changes. Add fresh cases that would defeat a lookup table. Use `fuzz NAME` only where arbitrary text mutations are valid. Run `gate NAME` and the original project suite before moving up a layer.
 
-Use `enable NAME` only for requested cutovers. It changes `run NAME -- ...` locally. Wire callers explicitly, test the integrated path, and verify rollback with `disable NAME`. Preserve any existing user changes. Report compared inputs, uncovered effects, route, and the next unresolved boundary. Never claim project-wide equivalence from passing examples.
+Use `plan` to review the configured order. Once all layers have recordings, run `verify` from the project root before integration. Use `enable NAME` only for requested cutovers. It changes `run NAME -- ...` locally. Wire callers explicitly, test the integrated path, and verify rollback with `disable NAME`. Preserve any existing user changes. Report compared inputs, uncovered effects, route, and the next unresolved boundary. Never claim project-wide equivalence from passing examples.

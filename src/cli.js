@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { orderedLayers, verify } from "./project.js";
 import { wrap } from "./adapters.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,8 @@ const help = `Blood Anything · ${pkg.version}
   analyze [directory] [--json]    Group source files by dependency depth
   bridge NAME -- COMMAND [ARGS]   Create a layer and a Blood package
   wrap NAME js|py SOURCE FN JSON  Adapt a function using JSON argument arrays
+  plan                            List configured layers in dependency order
+  verify                          Gate all recorded layers in dependency order
   record NAME                     Capture original output and exit codes
   drift NAME                      Compare the original with its baseline
   diff NAME                       Build Blood and compare with the baseline
@@ -68,6 +71,10 @@ function main([cmd, ...args]) {
       return console.log(
         "Edit " + bridge(name, rest) + "/layer.json and run record " + name,
       );
+    case "plan":
+      return print(orderedLayers().map((layer) => layer.status()));
+    case "verify":
+      return print(verify());
     case "map":
     case "status":
       return print(names().map((n) => new Layer(n).status()));

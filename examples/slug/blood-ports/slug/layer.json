@@ -1,0 +1,60 @@
+{
+  "original": [
+    "python3",
+    "slug.py"
+  ],
+  "sourceFiles": [
+    "slug.py"
+  ],
+  "dependsOn": [],
+  "cases": [
+    {
+      "args": [
+        "Blood / CLI 2!"
+      ]
+    },
+    {
+      "args": [
+        "A_B"
+      ]
+    },
+    {
+      "args": [
+        "---"
+      ]
+    },
+    {
+      "args": [
+        ""
+      ]
+    },
+    {
+      "args": [
+        "  "
+      ]
+    },
+    {
+      "args": [
+        "café noir"
+      ]
+    },
+    {
+      "args": [
+        "中文"
+      ]
+    },
+    {
+      "args": [
+        "100% fast"
+      ]
+    },
+    {
+      "args": [
+        "foo\nbar"
+      ]
+    },
+    {
+      "args": []
+    }
+  ]
+}

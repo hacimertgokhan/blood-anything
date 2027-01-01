@@ -22,7 +22,10 @@ export function selftest() {
     const result = layer.record();
     const file = path.join(layer.port, "main.blood");
     const correct = fs.readFileSync(file, "utf8");
-    fs.writeFileSync(file, correct.replace("cents > 1000000", "cents > 1000001"));
+    fs.writeFileSync(
+      file,
+      correct.replace("cents > 1000000", "cents > 1000001"),
+    );
     assert.throws(() => layer.gate(), /Blood mismatch/);
     fs.writeFileSync(file, correct);
     assert.equal(layer.enable().route, "blood");

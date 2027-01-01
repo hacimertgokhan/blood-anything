@@ -133,6 +133,21 @@ export class Layer {
     );
     check(strings(dependsOn), "Invalid dependsOn");
     this.deps = dependsOn.map((dep) => new Layer(dep, [...parents, name]));
+    this.sources = this.config.sourceFiles ?? [];
+    check(
+      strings(this.sources),
+      "sourceFiles must contain project-relative file paths",
+    );
+    for (const file of this.sources) {
+      const relative = path.relative(process.cwd(), path.resolve(file));
+      check(
+        relative &&
+          !path.isAbsolute(file) &&
+          !relative.startsWith(".." + path.sep) &&
+          relative !== "..",
+        "Invalid source path: " + file,
+      );
+    }
     this.contract = hash(JSON.stringify(this.config));
     this.cases = cases;
     this.original = original;
@@ -152,10 +167,29 @@ export class Layer {
       execute(command, args, stdin),
     );
   }
+  sourceDigest() {
+    return hash(
+      JSON.stringify(
+        this.sources.map((file) => [file, hash(fs.readFileSync(file))]),
+      ),
+    );
+  }
   record() {
     this.init();
+    const sources = this.sourceDigest();
     const results = this.capture(this.original);
-    save(this.snapshot, { contract: this.contract, results });
+    try {
+      this.compare(results, this.capture(this.original), "Unstable original");
+      check(
+        sources === this.sourceDigest(),
+        "Source files changed during capture",
+      );
+    } catch (error) {
+      fs.rmSync(this.approval, { force: true });
+      fs.rmSync(this.switch, { force: true });
+      throw error;
+    }
+    save(this.snapshot, { contract: this.contract, sources, results });
     fs.rmSync(this.approval, { force: true });
     fs.rmSync(this.switch, { force: true });
     this.audit("record");
@@ -169,6 +203,11 @@ export class Layer {
         data.results.length === this.cases.length,
       "Contract changed. Review cases and record again.",
     );
+    if (this.sources.length)
+      check(
+        data.sources === this.sourceDigest(),
+        "Source changed. Review and record " + this.name + " again.",
+      );
     return data.results;
   }
   build(full = false) {
@@ -232,12 +271,17 @@ export class Layer {
       .readdirSync(this.dir, { recursive: true })
       .filter(
         (f) =>
-          f.endsWith(".blood") && fs.statSync(path.join(this.dir, f)).isFile(),
+          (f.endsWith(".blood") || path.basename(f) === "package.lock") &&
+          fs.statSync(path.join(this.dir, f)).isFile(),
       )
       .sort();
     return hash(
       JSON.stringify([
         this.contract,
+        this.sourceDigest(),
+        ...["blood-ports/workspace.blood", "blood-ports/package.lock"].map(
+          (file) => (fs.existsSync(file) ? hash(fs.readFileSync(file)) : null),
+        ),
         files.map((f) => [f, hash(fs.readFileSync(path.join(this.dir, f)))]),
         hash(fs.readFileSync(this.binary)),
         hash(fs.readFileSync(this.snapshot)),

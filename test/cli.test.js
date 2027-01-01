@@ -102,3 +102,47 @@ for (const lang of ["js", "py"])
     ok("record", "add");
     ok("drift", "add");
   });
+
+test("plan orders prerequisites and verify refuses missing recordings before execution", (t) => {
+  const { ok, call, read, write } = project(t);
+  for (const name of ["app", "util", "core"])
+    ok("bridge", name, "--", "node", "-v");
+  for (const [name, deps] of [
+    ["app", ["core", "util"]],
+    ["core", ["util"]],
+  ]) {
+    const file = "blood-ports/" + name + "/layer.json";
+    write(file, { ...read(file), dependsOn: deps });
+  }
+  assert.deepEqual(
+    JSON.parse(ok("plan")).map((x) => x.name),
+    ["util", "core", "app"],
+  );
+  assert.match(call("verify").stderr, /record util/);
+});
+test("changed source invalidates the baseline even if output stays the same", (t) => {
+  const { ok, call, read, write } = project(t);
+  write("old.js", "console.log(1)");
+  ok("bridge", "one", "--", "node", "old.js");
+  const file = "blood-ports/one/layer.json";
+  write(file, { ...read(file), sourceFiles: ["old.js"] });
+  ok("record", "one");
+  write("old.js", "console.log(1+0)");
+  assert.match(call("verify").stderr, /Source changed/);
+  ok("record", "one");
+  ok("drift", "one");
+});
+test("unstable capture cannot replace a known baseline", (t) => {
+  const { ok, call, read, write } = project(t);
+  write("old.cjs", "console.log(42)");
+  ok("bridge", "one", "--", "node", "old.cjs");
+  ok("record", "one");
+  const baseline = ".blood-anything/one/baseline.json";
+  const prev = read(baseline);
+  write(
+    "old.cjs",
+    "const fs=require('fs'); console.log(fs.existsSync('flag'));fs.writeFileSync('flag','1')",
+  );
+  assert.match(call("record", "one").stderr, /Unstable original/);
+  assert.deepEqual(read(baseline), prev);
+});

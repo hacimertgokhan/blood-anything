@@ -3,10 +3,32 @@
   "version": "0.1.0",
   "description": "Plan, port and verify one layer of a project at a time with Blood.",
   "type": "module",
-  "bin": { "blood-anything": "./src/cli.js" },
-  "files": ["src", "skills", "examples"],
-  "engines": { "node": ">=22.12" },
-  "scripts": { "test": "node --test", "demo": "node src/cli.js selftest" },
+  "bin": {
+    "blood-anything": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "skills",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.js selftest"
+  },
   "repository": "github:hacimertgokhan/blood-anything",
-  "license": "UNLICENSED"
+  "license": "MIT",
+  "homepage": "https://hacimertgokhan.github.io/blood-anything/",
+  "bugs": {
+    "url": "https://github.com/hacimertgokhan/blood-anything/issues"
+  },
+  "keywords": [
+    "blood",
+    "migration",
+    "cli",
+    "differential-testing",
+    "agent-skills"
+  ]
 }

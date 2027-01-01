@@ -1,0 +1,29 @@
+namespace slug
+
+pub fn slugify(title: str) -> str {
+    let out = ""
+    let gap = false
+    for b in std.bytes.of_str(title) {
+        if std.text.is_ascii_alpha(b) || std.text.is_ascii_digit(b) {
+            if gap { out.push("-") }
+            std.text.push_byte(mut out, std.text.ascii_lower(b))
+            gap = false
+        } else {
+            gap = out.len() > 0
+        }
+    }
+    out
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() == 0 { return 2 }
+    std.sys.Stdio.write_out("${slugify(args[0])}\n")?
+    0
+}
+
+test "trim separators and collapse runs" {
+    assert slugify("  Blood / CLI 2! ") == "blood-cli-2"
+    assert slugify("---") == ""
+    assert slugify("café noir") == "caf-noir"
+}
